@@ -8,7 +8,10 @@ class DummyClient:
         return {"isOpen": "OPEN"}
 
     def fetch_market_summary(self):
-        return {"index": 2100.0, "pointChange": 5.5}
+        return {"total turnover": 3401705448.91}
+
+    def fetch_nepse_index(self):
+        return {"index": "NEPSE Index", "currentValue": 2591.5}
 
     def fetch_today_price(self):
         return []
@@ -85,11 +88,10 @@ def test_market_scrape_creates_only_two_csv_files_per_day(monkeypatch, tmp_path)
             return {"isOpen": "OPEN"}
 
         def fetch_market_summary(self):
-            return {
-                "asOf": "2026-04-04",
-                "index": 2100.0,
-                "pointChange": 5.5,
-            }
+            return {"total turnover": 3401705448.91}
+
+        def fetch_nepse_index(self):
+            return {"index": "NEPSE Index", "currentValue": 2591.5}
 
         def fetch_today_price(self):
             return [

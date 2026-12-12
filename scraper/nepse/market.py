@@ -88,16 +88,19 @@ PRICE_KEY_ALIASES: dict[str, list[str]] = {
 }
 
 SUMMARY_KEY_ALIASES: dict[str, list[str]] = {
-    "as_of_date": ["asOf", "businessDate", "date"],
-    "total_turnover": ["totalTurnover", "totalTurnoverRs"],
-    "total_traded_shares": ["totalTradedShares", "totalVolume"],
-    "total_transactions": ["totalTransactions"],
-    "total_trades": ["totalTrades"],
-    "total_market_cap": ["totalMarketCapitalization", "totalMarketCap"],
-    "floated_market_cap": ["floatMarketCapitalization", "floatedMarketCap"],
-    "nepse_index": ["index", "nepseIndex"],
-    "nepse_point_change": ["pointChange", "change"],
-    "nepse_percentage_change": ["percentageChange", "perChange"],
+    "total_turnover": ["total turnover"],
+    "total_traded_shares": ["total traded shares"],
+    "total_transactions": ["total transactions"],
+    # NEPSE reports a single trade count, which is what both columns mean.
+    "total_trades": ["total transactions"],
+    "total_market_cap": ["total market capitalization"],
+    "floated_market_cap": ["total float market capitalization"],
+}
+
+INDEX_KEY_ALIASES: dict[str, list[str]] = {
+    "nepse_index": ["currentValue"],
+    "nepse_point_change": ["change"],
+    "nepse_percentage_change": ["perChange"],
 }
 
 PRICE_NUMERIC_FIELDS: tuple[str, ...] = (
@@ -187,22 +190,10 @@ def _parse_date_token(value: Any) -> date | None:
         return None
 
 
-def _resolve_partition_date(
-    summary: dict[str, Any],
-    today_price: list[dict[str, Any]],
-    now_npt: datetime,
-) -> date:
-    summary_date = _parse_date_token(_pick(summary, ["asOf", "businessDate", "date"]))
-    if summary_date is not None:
-        return summary_date
-
-    if today_price:
-        first = today_price[0]
-        price_date = _parse_date_token(_pick(first, ["businessDate", "asOf"]))
-        if price_date is not None:
-            return price_date
-
-    return now_npt.date()
+def _business_date(today_price: list[dict[str, Any]]) -> date | None:
+    if not today_price:
+        return None
+    return _parse_date_token(_pick(today_price[0], ["businessDate", "asOf"]))
 
 
 def _daily_market_paths(partition_date: date) -> tuple[Path, Path]:
@@ -216,10 +207,10 @@ def _daily_market_paths(partition_date: date) -> tuple[Path, Path]:
     )
 
 
-def _resolved_summary_values(summary: dict[str, Any]) -> dict[str, Any]:
-    return {
-        field_name: _pick(summary, aliases) for field_name, aliases in SUMMARY_KEY_ALIASES.items()
-    }
+def _resolved_numeric_values(
+    source: dict[str, Any], aliases: dict[str, list[str]]
+) -> dict[str, float | None]:
+    return {field_name: _to_float(_pick(source, keys)) for field_name, keys in aliases.items()}
 
 
 def _resolved_price_values(item: dict[str, Any]) -> dict[str, Any]:
@@ -263,14 +254,21 @@ def _derived_price_metrics(values: dict[str, Any]) -> dict[str, float | None]:
 
 
 def _build_market_summary_row(
-    summary: dict[str, Any], status: dict[str, Any], scraped_at_utc: str, scraped_at_npt: str
+    summary: dict[str, Any],
+    nepse_index: dict[str, Any],
+    status: dict[str, Any],
+    as_of_date: date | None,
+    scraped_at_utc: str,
+    scraped_at_npt: str,
 ) -> dict[str, Any]:
     time_values = _time_dimensions(scraped_at_utc, scraped_at_npt)
     return {
         "scraped_at_utc": scraped_at_utc,
         **time_values,
         "is_market_open": _pick(status, ["isOpen", "status"], "CLOSE"),
-        **_resolved_summary_values(summary),
+        "as_of_date": as_of_date.isoformat() if as_of_date else None,
+        **_resolved_numeric_values(summary, SUMMARY_KEY_ALIASES),
+        **_resolved_numeric_values(nepse_index, INDEX_KEY_ALIASES),
     }
 
 
@@ -337,6 +335,7 @@ def scrape_market_to_csv(client: NepseDataClient | None = None) -> dict[str, Any
 
     status = data_client.fetch_market_status()
     summary = data_client.fetch_market_summary()
+    nepse_index = data_client.fetch_nepse_index()
     price_source = "nepse_official"
 
     try:
@@ -348,9 +347,12 @@ def scrape_market_to_csv(client: NepseDataClient | None = None) -> dict[str, Any
         today_price = fetch_sharesansar_live_rows()
         price_source = "sharesansar_fallback"
 
-    partition_date = _resolve_partition_date(summary, today_price, now_npt)
+    business_date = _business_date(today_price)
+    partition_date = business_date or now_npt.date()
 
-    summary_row = _build_market_summary_row(summary, status, scraped_at_utc, scraped_at_npt)
+    summary_row = _build_market_summary_row(
+        summary, nepse_index, status, business_date, scraped_at_utc, scraped_at_npt
+    )
     today_price_rows = _build_today_price_rows(
         today_price,
         status,
