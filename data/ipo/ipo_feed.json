@@ -1,16 +1,14 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-20T20:56:10+00:00",
+    "generated_at_utc": "2026-12-21T03:15:18+00:00",
     "sources": {
       "sharehub_ipo": 2,
       "merolagani_upcoming": 1,
       "nepselink_ipo_opening": 10,
-      "merolagani_results": 0,
+      "merolagani_results": 1,
       "nepse_disclosures": 0
     },
-    "stale_sources": [
-      "merolagani_announcements"
-    ],
+    "stale_sources": [],
     "upcoming_count": 2,
     "open_count": 0,
     "closed_count": 10,
@@ -39,7 +37,7 @@
       "announcement_date": "Dec 18, 2026",
       "source": "merolagani_upcoming",
       "url": "https://merolagani.com/AnnouncementDetail.aspx?id=69023",
-      "scraped_at_utc": "2026-12-20T20:56:10+00:00",
+      "scraped_at_utc": "2026-12-21T03:15:18+00:00",
       "raw_text": "Kantipur Pharmaceuticals Lab Limited is going to issue its 7,29,000.00 units of IPO shares to the general public starting from 17th - 22nd Poush, 2083 Kantipur Pharmaceuticals Lab Limited is going to issue its 7,29,000.00 units of IPO shares to the general public starting from 17th - 22nd Poush, 2083"
     },
     {
@@ -63,7 +61,7 @@
       "announcement_date": null,
       "source": "sharehub_ipo",
       "url": "https://sharehubnepal.com/investment/upcoming-public-offerings/3846-ipo-general-public-aashutosh-energy-limited",
-      "scraped_at_utc": "2026-12-20T20:56:10+00:00",
+      "scraped_at_utc": "2026-12-21T03:15:18+00:00",
       "raw_text": "Aashutosh Energy Limited IPO Aashutosh Energy Limited IPO for general public. Symbol AELTD. Units 1200000 price per unit 100. Open - close - status ComingSoon"
     }
   ],
@@ -88,7 +86,7 @@
       "announcement_date": "2083-08-24",
       "source": "nepselink_ipo_opening",
       "url": "https://nepselink.com/ipo-opening",
-      "scraped_at_utc": "2026-12-20T20:56:10+00:00",
+      "scraped_at_utc": "2026-12-21T03:15:18+00:00",
       "raw_text": "Him Parbat Hydropower Limited IPO-General IPO-General Him Parbat Hydropower Limited units 3464500 price per unit 100 minimum apply 10 open 2083-08-19 close 2083-08-24 status Closed"
     },
     {
@@ -110,7 +108,7 @@
       "announcement_date": "2083-05-26",
       "source": "nepselink_ipo_opening",
       "url": "https://nepselink.com/ipo-opening",
-      "scraped_at_utc": "2026-12-20T20:56:10+00:00",
+      "scraped_at_utc": "2026-12-21T03:15:18+00:00",
       "raw_text": "Beni Hydropower Project Limited IPO-General IPO-General Beni Hydropower Project Limited units 863200 price per unit 100 minimum apply 10 open 2083-05-22 close 2083-05-26 status Closed"
     },
     {
@@ -132,7 +130,7 @@
       "announcement_date": "2083-03-08",
       "source": "nepselink_ipo_opening",
       "url": "https://nepselink.com/ipo-opening",
-      "scraped_at_utc": "2026-12-20T20:56:10+00:00",
+      "scraped_at_utc": "2026-12-21T03:15:18+00:00",
       "raw_text": "Mount Everest Power Development Limited IPO-General IPO-General Mount Everest Power Development Limited units 1427600 price per unit 100 minimum apply 10 open 2083-03-03 close 2083-03-08 status Closed"
     },
     {
@@ -154,7 +152,7 @@
       "announcement_date": "2083-03-02",
       "source": "nepselink_ipo_opening",
       "url": "https://nepselink.com/ipo-opening",
-      "scraped_at_utc": "2026-12-20T20:56:10+00:00",
+      "scraped_at_utc": "2026-12-21T03:15:18+00:00",
       "raw_text": "Sarvottam Paints Industries Limited IPO-General IPO-General Sarvottam Paints Industries Limited units 705500 price per unit 100 minimum apply 10 open 2083-02-28 close 2083-03-02 status Closed"
     },
     {
@@ -176,7 +174,7 @@
       "announcement_date": "2083-02-27",
       "source": "nepselink_ipo_opening",
       "url": "https://nepselink.com/ipo-opening",
-      "scraped_at_utc": "2026-12-20T20:56:10+00:00",
+      "scraped_at_utc": "2026-12-21T03:15:18+00:00",
       "raw_text": "Everest Colour Limited IPO-General IPO-General Everest Colour Limited units 655700 price per unit 100 minimum apply 10 open 2083-02-22 close 2083-02-27 status Closed"
     },
     {
@@ -198,7 +196,7 @@
       "announcement_date": "2083-02-21",
       "source": "nepselink_ipo_opening",
       "url": "https://nepselink.com/ipo-opening",
-      "scraped_at_utc": "2026-12-20T20:56:10+00:00",
+      "scraped_at_utc": "2026-12-21T03:15:18+00:00",
       "raw_text": "Sanigad Hydro Limited IPO-General IPO-General Sanigad Hydro Limited units 4674000 price per unit 100 minimum apply 10 open 2083-02-18 close 2083-02-21 status Closed"
     },
     {
@@ -220,7 +218,7 @@
       "announcement_date": "2083-02-13",
       "source": "nepselink_ipo_opening",
       "url": "https://nepselink.com/ipo-opening",
-      "scraped_at_utc": "2026-12-20T20:56:10+00:00",
+      "scraped_at_utc": "2026-12-21T03:15:18+00:00",
       "raw_text": "Kalanga Hydro Limited IPO-General IPO-General Kalanga Hydro Limited units 2870000 price per unit 100 minimum apply 10 open 2083-02-08 close 2083-02-13 status Closed"
     },
     {
@@ -242,7 +240,7 @@
       "announcement_date": "2083-01-28",
       "source": "nepselink_ipo_opening",
       "url": "https://nepselink.com/ipo-opening",
-      "scraped_at_utc": "2026-12-20T20:56:10+00:00",
+      "scraped_at_utc": "2026-12-21T03:15:18+00:00",
       "raw_text": "Taksar Pikhuwa Khola Hydropower Limited IPO-General IPO-General Taksar Pikhuwa Khola Hydropower Limited units 2515455 price per unit 100 minimum apply 10 open 2083-01-23 close 2083-01-28 status Closed"
     },
     {
@@ -264,7 +262,7 @@
       "announcement_date": "2083-01-22",
       "source": "nepselink_ipo_opening",
       "url": "https://nepselink.com/ipo-opening",
-      "scraped_at_utc": "2026-12-20T20:56:10+00:00",
+      "scraped_at_utc": "2026-12-21T03:15:18+00:00",
       "raw_text": "Yambaling Hydropower Limited IPO-General IPO-General Yambaling Hydropower Limited units 1743000 price per unit 100 minimum apply 10 open 2083-01-16 close 2083-01-22 status Closed"
     },
     {
@@ -286,7 +284,7 @@
       "announcement_date": "2083-01-02",
       "source": "nepselink_ipo_opening",
       "url": "https://nepselink.com/ipo-opening",
-      "scraped_at_utc": "2026-12-20T20:56:10+00:00",
+      "scraped_at_utc": "2026-12-21T03:15:18+00:00",
       "raw_text": "Snow Rivers Limited IPO-General IPO-General Snow Rivers Limited units 778125 price per unit 100 minimum apply 10 open 2083-01-29 close 2083-01-02 status Closed"
     }
   ],
@@ -297,24 +295,23 @@
       "issue_status": "result",
       "issue_type": "ipo",
       "symbol": "",
-      "company_name": "Aashutosh Energy Limited",
-      "title": "Aashutosh Energy Limited has distributed its 60,000.00 units of IPO shares to the Nepalese citizens working abroad on Mangsir 24, 2083",
-      "details": "Aashutosh Energy Limited has distributed its 60,000.00 units of IPO shares to the Nepalese citizens working abroad on Mangsir 24, 2083",
+      "company_name": "Him Parbat Hydropower Limited",
+      "title": "Him Parbat Hydropower Limited has distributed its 34,64,500.00 units of IPO shares to the general public on Poush 03, 2083",
+      "details": "Him Parbat Hydropower Limited has distributed its 34,64,500.00 units of IPO shares to the general public on Poush 03, 2083",
       "reserved_for": [
-        "foreign_employment"
+        "general_public"
       ],
       "issue_open_date": null,
       "issue_close_date": null,
       "min_quantity": null,
       "max_quantity": null,
-      "total_quantity": 60000.0,
+      "total_quantity": 3464500.0,
       "price_per_unit": null,
-      "announcement_date": "Dec 11, 2026",
+      "announcement_date": "Dec 21, 2026",
       "source": "merolagani_announcements",
-      "url": "https://merolagani.com/AnnouncementDetail.aspx?id=68819",
-      "scraped_at_utc": "2026-12-14T23:57:44+00:00",
-      "raw_text": "Aashutosh Energy Limited has distributed its 60,000.00 units of IPO shares to the Nepalese citizens working abroad on Mangsir 24, 2083 Aashutosh Energy Limited has distributed its 60,000.00 units of IPO shares to the Nepalese citizens working abroad on Mangsir 24, 2083",
-      "stale": true
+      "url": "https://merolagani.com/AnnouncementDetail.aspx?id=69094",
+      "scraped_at_utc": "2026-12-21T03:15:18+00:00",
+      "raw_text": "Him Parbat Hydropower Limited has distributed its 34,64,500.00 units of IPO shares to the general public on Poush 03, 2083 Him Parbat Hydropower Limited has distributed its 34,64,500.00 units of IPO shares to the general public on Poush 03, 2083"
     }
   ],
   "unknown": []
