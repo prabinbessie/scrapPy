@@ -1,3 +1,4 @@
 scraped_at_utc,scraped_at_npt,npt_date,npt_time,scraped_epoch,weekday,hour_utc,hour_npt,is_market_open,as_of_date,total_turnover,total_traded_shares,total_transactions,total_trades,total_market_cap,floated_market_cap,nepse_index,nepse_point_change,nepse_percentage_change
 2026-12-22T05:15:44+00:00,2026-12-22T11:00:44+05:45,2026-12-22,11:00:44,1797916544,1,5,11,OPEN,2026-12-22,16984318.5,40027.0,121.0,121.0,,,2561.16,-0.06,0.0
 2026-12-22T05:45:43+00:00,2026-12-22T11:30:43+05:45,2026-12-22,11:30:43,1797918343,1,5,11,OPEN,2026-12-22,417957921.6,1138870.0,4124.0,4124.0,,,2553.61,-7.62,-0.29
+2026-12-22T06:15:58+00:00,2026-12-22T12:00:58+05:45,2026-12-22,12:00:58,1797920158,1,6,12,OPEN,2026-12-22,768084370.23,2193489.0,8154.0,8154.0,,,2555.77,-5.45,-0.21
